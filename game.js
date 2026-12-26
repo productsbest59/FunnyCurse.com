@@ -4,16 +4,9 @@ const game=(()=>{
  const choose=a=>a[Math.floor(Math.random()*a.length)]
  const clean=s=>String(s).replace(/[\u2013\u2014]/g,',').trim()
  const levels=['Innocent','Cheeky','Spicy','Savage','Absolutely Evil']
- const endings=[
- ['Luckily, it lasts just a second.','You get a cookie for the trouble.'],
- ['',''],
- ['And may your phone autocorrect “help” to “more.”','May the group chat get a replay.'],
- ['May your ex narrate the highlights.','May the whole thing become a mandatory training video.'],
- ['May every attempt to undo it start a free trial that renews forever.','May every timeline repeat it, and may the skip button be decorative.']]
- const tones={funny:'',dark:'At the stroke of midnight',fantasy:'By the council of enchanted frogs',savage:'With all the mercy of a parking meter'}
- const dailyBank=['May your pillow stay warm on both sides','May your fridge play a drum solo when you sneak a snack','May your alarm clock learn to negotiate','May your keyboard swap two letters','May your reflection blink first','May every elevator stop to pick up a single sock','May your delivery driver ask for directions to your kitchen','May your coffee taste faintly of birthday candles','May your dog take over your video calls','May every zipper catch the same thread','May your suitcase refuse to travel without a seat','May your headphones switch to speaker mode']
+ const dailyBank=curseDeck.daily
  const now=new Date(),day=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000
- const daily=dailyBank[day%dailyBank.length]+[' every Tuesday.',' during important meetings.',' whenever you feel lucky.',' until the moon apologizes.',' before breakfast.',' for a suspiciously specific 17 minutes.',' every time you say “finally.”'][Math.floor(day/dailyBank.length)%7]
+ const daily=dailyBank[(day*37)%dailyBank.length]
  let saved=[],recent=[],last='',posts=[],votes={},current=[],pending='',practice=false,audio,ready=false
  const read=key=>{try{return JSON.parse(localStorage.getItem(key)||'[]').filter(s=>typeof s==='string')}catch{return []}}
  const store=()=>{try{localStorage.setItem('fcSaved',JSON.stringify(saved));localStorage.setItem('fcRecent',JSON.stringify(recent))}catch{status('Storage is unavailable. Changes last for this visit.')}}
@@ -125,20 +118,17 @@ const game=(()=>{
  level.oninput=()=>{by('heatName').textContent=levels[level.value-1];level.setAttribute('aria-valuetext',by('heatName').textContent)}
  level.oninput()
  if(by('sign'))by('sign').onchange=()=>generateCurse()
- function generate(text,word,style){
-   const n=level.value-1,friend=clean(by('friend').value),reason=clean(by('reason').value).replace(/[.!?]+$/,'')
-   if(topic){
-     const sign=by('sign')?.value
-     const fixed=sign!==undefined&&sign!==''
-     let choices=word&&topic.templates?topic.templates:topic.examples
-     text=(fixed?topic.examples[Number(sign)]:choose(choices)).replaceAll('{word}',()=>word)
-     if(word&&!topic.templates)text='For the record, this is about '+word+'. '+text
-     if(tones[style])text=tones[style]+', '+text.replace(/^May /,'may ')
-   }
-   if(n===0)text='Just for a moment, '+text.replace(/^May /,'may ')
-   if(reason)text='For the crime of “'+reason+'”, '+text.replace(/^May /,'may ')
-   if(friend)text=friend+', '+text.replace(/^May /,'may ')
-   show(text+' '+choose(endings[n]),levels[n],ready)
+ function generate(word,style){
+   const friend=clean(by('friend').value),reason=clean(by('reason').value).replace(/[.!?]+$/,'')
+   word=clean(word)
+   const entry=curseDeck.draw({topic:topic?.slug,sign:by('sign')?.value,style,level:Number(level.value),word,reason})
+   let text=entry.text
+   const context=[reason]
+   if(word&&!(reason+' '+text).toLowerCase().includes(word.toLowerCase()))context.push(word)
+   const note=context.filter(Boolean).map(s=>'“'+s+'”').join(' and ')
+   if(note)text='About '+note+'... '+text
+   if(friend)text=/^(May |About )/.test(text)?friend+', '+text[0].toLowerCase()+text.slice(1):friend+'! '+text
+   show(text,levels[entry.level-1],ready)
    if(ready && sound)playLaugh();
    if(ready&&matchMedia('(max-width:880px)').matches&&by('curseOutput').getBoundingClientRect().bottom>innerHeight)by('curseOutput').scrollIntoView({block:'center',behavior:'instant'})
  }
@@ -209,7 +199,7 @@ const game=(()=>{
    if(pending)return
    const available=posts.filter(p=>!votes[p.id])
    practice=available.length<2
-   const pool=practice?dailyBank.map(x=>({text:x+'.'})):available.slice()
+   const pool=practice?dailyBank.map(text=>({text})):available.slice()
    const a=pool.splice(Math.floor(Math.random()*pool.length),1)[0]
    current=[a,choose(pool)]
    by('rules').textContent=practice?'Practice round. Your pick stays on this device.':'Pick the funniest. The winner gets your laugh in the Hall of Shame.'
