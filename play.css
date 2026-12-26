@@ -1,0 +1,135 @@
+[hidden],.studio [hidden]{display:none!important}
+html{scroll-padding:12px}
+body .main{width:min(100%,1280px);max-width:none;overflow:visible}
+.main .site-nav{padding-block:12px}
+#library,#preferences{border:0;background:none;color:var(--violet);font:700 15px Arial;padding:7px;cursor:pointer}
+#choices{display:flex;align-items:center;justify-content:center;gap:10px;font:13px Arial;padding:2px 0;background:#1a1821;border-radius:8px}
+#choices a{color:#e1ddea}
+#choices button{background:none;border:0;color:var(--lime);padding:7px 4px;cursor:pointer;font-weight:700}
+#choices button:hover{text-decoration:underline}
+.main .intro{padding:6px 4%;background:none}
+.main .intro h1{font-size:clamp(40px,5vw,68px)}
+.intro p{margin-top:8px;font-size:16px}
+.intro .imp,#inside .imp{position:relative;width:185px;margin-right:8%;border:0;cursor:pointer;transform:none;padding:0;background-color:transparent}
+#inside .imp{width:155px;aspect-ratio:540/660;margin:auto;background:url(hero.jpg) left 20%/320.1852% auto no-repeat;mask-image:radial-gradient(ellipse closest-side,#000 80%,transparent 100%);mix-blend-mode:screen}
+.imp:hover{filter:brightness(1.25)}
+.laugh{animation:cackle .64s ease}
+.laugh::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 14% 8% at 43% 61%,#ffebff,transparent),radial-gradient(ellipse 12% 7% at 70% 62%,#ffebff,transparent);animation:glint .64s both}
+@keyframes cackle{20%,60%{transform:rotate(-6deg) scale(1.06);filter:brightness(1.45)}40%,80%{transform:rotate(4deg)}}
+@keyframes glint{0%,100%{opacity:0}30%,65%{opacity:1}}
+.settings,.output{padding:24px 28px}
+.studio .top-controls{margin:0 0 16px}
+.top-controls .pill-btn{height:56px}
+.studio label,.studio h2{margin-bottom:9px}
+.heat{margin-top:15px}
+.heat output{float:right;color:var(--lime);font-size:14px}
+.studio #level{display:block;appearance:auto;accent-color:var(--lime);background:none;width:100%;height:22px;margin:0}
+#personal{margin-top:6px}
+summary{cursor:pointer;color:var(--violet);font:700 14px Arial;padding:5px 0}
+.fields{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.fields input{flex:1 1 165px;padding:12px}
+.studio #sign{background:#363043;color:white;padding:10px;margin-bottom:12px}
+.run{margin-top:12px}
+.studio .run button{height:50px}
+.output .result-label{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.studio #save{background:none;color:#351954;font-size:16px;padding:6px}
+.output .play-row{display:flex;flex-flow:column nowrap;align-items:stretch;gap:0;height:100%;margin:0!important}
+.output .result-box{min-height:110px;flex:1}
+.studio .voice-wrap{grid-template-columns:1.1fr 1.6fr 1fr;gap:5px}
+.studio .voice-wrap select{min-width:0;padding:8px 4px}
+.give{display:flex;gap:6px;margin-top:12px}
+.give button{flex:1;background:#21162f;color:white;height:46px}
+.give button:first-child{color:var(--lime)}
+.studio .result-label{margin:0 0 6px!important}
+.output .voice-wrap,.output .actions-grid{flex-shrink:0}
+.output .give{width:100%;flex-shrink:0}
+#audioControl{background:none;font:14px Arial;color:var(--violet);padding:0;cursor:pointer;border:0}
+.main .community-submit{background:var(--lime);color:#17141c;font-weight:800;border-radius:12px}
+.main .community-submit:disabled{opacity:.6}
+.main .community-panel .section-title{font-size:22px;letter-spacing:0;text-transform:none}
+.main .community-input,.main .community-textarea{font:16px Arial}
+#studio{scroll-margin-top:10px}
+.day,.zone,.main .seo-blurb,.main .community-panel{background:#1b1922;border:1px solid #383440;border-radius:20px;margin:18px 0;padding:24px;min-height:0;width:100%;max-width:none;height:auto;text-align:left;line-height:1.5;overflow-wrap:anywhere}
+.day,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.day{background:#242032;padding:14px 22px}
+.day b,.zone h2{color:var(--lime)}
+.day p{flex:1 1 300px;margin:0}
+.zone h2,.main .seo-blurb h2,#inside h2{font-size:22px;letter-spacing:-.4px;margin:0 0 12px;text-transform:none}
+.zone p,.main .seo-blurb p,#ranking{font-size:16px;line-height:1.5;color:#d6cfe6;margin:6px 0 14px}
+.main .seo-blurb p{margin:0}
+.topics,#duel,.community-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:10px}
+.topics a,.zone button,.day button,#inside button,#inside a,#dismiss,.community-list-wrap .row button,#more{display:inline-block;color:#f4f1ff;border-radius:12px;background:#302c3c;text-decoration:none;padding:12px 15px;font:700 15px Arial;cursor:pointer;border:1px solid transparent}
+.topics a span{float:right;color:var(--violet)}
+.topics a:hover,.zone button:hover,#inside button:hover,.day button:hover{border-color:var(--lime)}
+#duel button{display:flex;text-align:left;align-items:center;gap:12px;font:700 18px/1.3 Arial;min-width:0;overflow-wrap:anywhere;padding:20px}
+#duel b{color:var(--lime);font-size:26px}
+#duel .winner{border-color:var(--lime)}
+.row{margin:12px 0 0}
+#next{margin-left:auto}
+.community-list-wrap .row button[aria-pressed=true],#inside a{background:var(--lime);color:#15121e}
+.main .community-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));align-items:start}
+.main .community-card{padding:16px;min-height:0;height:auto;overflow-wrap:anywhere}
+.main .community-card-text{font:bold 17px/1.4 Arial;margin:0}
+.main .community-card-meta{margin:6px 0 10px;color:var(--violet)}
+.main .community-reactions{display:flex;gap:5px;flex-wrap:wrap}
+.main .reaction-btn{padding:6px 9px;min-width:0;height:auto;font-size:14px}
+#more{margin-top:10px}
+.examples ul{padding-left:20px;columns:2;column-gap:40px}
+.examples li{break-inside:avoid;margin-bottom:12px}
+#popup{position:fixed;inset:0;margin:auto;width:min(480px,94vw);max-height:90dvh;background:#201c2a;color:white;border-radius:20px;border:1px solid #65517f;padding:22px;text-align:center;overflow:auto;overflow-wrap:anywhere}
+#popup::backdrop{background:#07050ddd}
+#dismiss{position:absolute;right:8px;top:8px;padding:6px 12px;font-size:22px}
+#inside h2{color:var(--lime);margin:14px 20px}
+#inside canvas{width:min(100%,33vh);display:block;margin:10px auto}
+#inside button,#inside a{margin:5px}
+#inside input{width:100%;padding:10px;border-radius:8px;background:white;color:black;margin:10px 0}
+#inside p{font:17px/1.5 Arial}
+.listItem{padding:12px;border-top:1px solid #453d55;margin-top:10px}
+#inside .listItem p{margin:0}
+html.access-high-contrast .output :is(#curseOutput,.result-label,#save){color:black!important}
+@media(min-width:881px) and (max-height:845px){
+.main .intro .imp{width:145px}
+.main .intro h1{font-size:54px}
+.main .site-nav{padding-block:6px}
+}
+@media(max-width:880px){
+.main .site-nav{padding:20px 0 6px}
+.main .site-nav :is(.nav-link,#library){font-size:13px;padding:6px 5px}
+.main .intro{padding:5px 0}
+.main .intro h1{font-size:min(7.8vw,53px)}
+.main .intro p{font-size:14px;max-width:54vw}
+.main .intro .imp{width:min(32%,155px);margin:0;flex:none}
+.themed .intro h1{font-size:min(6.1vw,46px)}
+.settings,.output,.zone,.main .seo-blurb,.main .community-panel,.day{padding:16px}
+.studio .top-controls{margin-bottom:12px}
+.studio .pill-btn{height:50px}
+.studio .voice-wrap select{font-size:12px}
+.studio #curseOutput{font-size:22px}
+.studio .result-box{min-height:88px}
+.studio .actions-grid{margin:10px 0}
+.examples ul{columns:1}
+#choices{gap:6px;font-size:12px}
+.day{gap:6px}
+.studio .output .result-box{min-height:76px}
+.studio .output .give{margin-top:8px}
+.studio .give button{height:40px}
+.studio .actions-grid{margin:7px 0}
+.studio .voice-wrap select{padding:6px 3px}
+.main .intro .imp{width:min(29%,125px)}
+.main .intro{max-width:620px}
+.main .intro h1{font-size:min(7.8vw,51px)}
+.main .intro p{margin-top:4px}
+.main .site-nav{padding-top:17px}
+.main .site-nav .brand{margin-bottom:10px}
+.heat{margin-top:10px}
+.studio .entry button{height:34px}
+.studio .run button{height:44px}
+.studio .pill-btn{height:46px}
+.studio .settings,.studio .output{padding:13px 15px}
+.studio .top-controls{margin-bottom:9px}
+.studio h2,.studio label{margin-bottom:5px}
+.studio .run{margin-top:8px}
+.themed .main .intro h1{font-size:min(6.2vw,46px)}
+}
+@media(max-width:365px){.main .site-nav :is(.nav-link,#library){font-size:12px;padding-inline:3px}.give button{font-size:12px}#choices{gap:3px}.studio #level{padding:0}.main .intro p{font-size:12px}}
+
