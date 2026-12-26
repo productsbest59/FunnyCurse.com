@@ -1031,11 +1031,68 @@ html.access-reduce-motion *::after{
     }
   });
 </script>
+
+<style>
+/* ===== Preview refresh: compact hero, nav, share card ===== */
+.main{margin-top:10px;padding-top:14px}
+.hero-banner{max-width:440px;margin:0 auto 6px;border-radius:20px}
+.hero-banner img{width:100%;height:auto;display:block;object-fit:contain}
+.site-nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  padding:10px 4px;margin-bottom:10px;background:rgba(7,9,20,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(164,92,255,.22)}
+.site-nav .brand{font-weight:900;letter-spacing:.05em;color:#f4f1ff;text-decoration:none;margin-right:auto;font-size:1.05rem}
+.site-nav .brand span{color:#a45cff}
+.site-nav a.nav-link{color:#cfc9e6;text-decoration:none;font-weight:700;font-size:.92rem;
+  padding:7px 13px;border-radius:999px;border:1px solid transparent}
+.site-nav a.nav-link:hover{border-color:rgba(164,92,255,.45);color:#fff}
+.site-nav a.nav-link.active{background:rgba(164,92,255,.22);border-color:rgba(164,92,255,.55);color:#fff}
+.hero{display:block;text-align:center;margin-bottom:8px}
+.demon{width:64px;height:64px;margin:0 auto 2px}
+.demon img{width:52px!important;height:52px!important}
+.title-wrap{text-align:center;margin:0 auto}
+.title-wrap h1{font-size:clamp(1.5rem,3.4vw,2.4rem);text-align:center;text-indent:.03em}
+.pro-line{font-size:.9rem;margin-top:4px;justify-content:center}
+.pro-line span:last-child{margin-right:-.12em}
+.tagline{text-align:center;color:#b7b1cf;margin:2px auto 14px;max-width:720px;font-size:.98rem}
+.result-box{position:relative;border:1px solid rgba(164,92,255,.45)!important;border-radius:20px!important;
+  background:radial-gradient(circle at 50% 0%,rgba(164,92,255,.20),transparent 65%),linear-gradient(180deg,rgba(43,23,73,.55),rgba(16,12,34,.85))!important;
+  padding:26px 22px 18px!important;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.result-text{font-size:clamp(1.15rem,2.6vw,1.5rem)!important;line-height:1.5;font-weight:600;width:100%;padding:0 56px;text-align:center}
+.result-box .copy-icon{position:absolute;top:10px;right:10px;width:44px;height:44px}
+.share-card-brand{margin-top:16px;font-size:.72rem;letter-spacing:.22em;padding-left:.22em;color:#8f87b3;font-weight:800;text-align:center}
+@media(max-width:640px){
+  .main{padding:12px;border-radius:22px}
+  .hero-banner{max-width:78%}
+  .hero-banner img{height:auto}
+  .site-nav{padding:6px 2px;margin-bottom:6px;gap:4px}
+  .site-nav a.nav-link{padding:5px 9px;font-size:.85rem}
+  .demon{display:none}
+  .hero{grid-template-columns:1fr;margin-bottom:4px}
+  .tagline{margin:2px 0 8px}
+  .top-controls{grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .pill-btn{min-height:56px;gap:6px;padding:0 4px;font-size:.85rem;border-radius:16px}
+  .pill-btn svg{width:18px;height:18px}
+  .panel{padding:16px}
+  .input-box{min-height:64px;padding:14px 16px}
+  .result-box{padding:16px 14px 12px!important}
+  .result-text{padding:0 40px}
+  .result-box .copy-icon{width:40px;height:40px;top:8px;right:8px}
+}
+</style>
 </head>
 <body>
   <main class="main">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">😈 FUNNY<span>CURSE</span></a>
+      <a class="nav-link active" href="index.html">Home</a>
+      <a class="nav-link" href="office-curses.html">Office</a>
+      <a class="nav-link" href="ex-curses.html">Ex</a>
+      <a class="nav-link" href="yo-mama-curses.html">Yo Mama</a>
+      <a class="nav-link" href="#community">Community</a>
+    </nav>
+
     <div class="hero-banner">
-      <img src="hero-banner-extracted.png" alt="Funny Curse Banner">
+      <img src="hero.jpg" alt="Funny Curse Generator banner" fetchpriority="high">
     </div>
 
     <section class="hero">
@@ -1047,6 +1104,7 @@ html.access-reduce-motion *::after{
         <div class="pro-line"><span>→</span><span>Pro</span><span>←</span></div>
       </div>
     </section>
+    <p class="tagline">Curse your enemies. Politely. Pick a style, tap, and share the chaos.</p>
 
     <div class="top-controls">
       <button class="pill-btn active" data-style="funny" id="styleFunny">
@@ -1094,7 +1152,8 @@ html.access-reduce-motion *::after{
 
       <div class="label result-label">Curse Result</div>
       <div class="result-box">
-        <div id="curseOutput" class="result-text">-</div>
+        <div id="curseOutput" class="result-text">Tap a style above to summon your first curse 😈</div>
+        <div class="share-card-brand">FUNNYCURSE.COM</div>
         
 <div id="copyIcon" class="copy-icon" title="Copy" aria-label="Copy">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -1144,6 +1203,7 @@ html.access-reduce-motion *::after{
       </div>
 
       <div id="status" class="status">Ready.</div>
+      </div>
     </section>
 
     <div class="footer">Made with <span class="heart">💜</span></div>
@@ -1158,7 +1218,7 @@ html.access-reduce-motion *::after{
     </section>
 
 
-    <section class="panel community-panel">
+    <section class="panel community-panel" id="community">
       <h2 class="section-title">Add Your Own Funny Curse</h2>
       <p style="margin:0 0 12px;color:#cfc9e6;line-height:1.7;">Your curse publishes instantly if it passes the live clean-word filter. To reduce spam, each visitor can submit one curse every 24 hours from the same browser.</p>
       <div class="community-form">
