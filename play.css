@@ -13,13 +13,8 @@ body .main{width:min(100%,1280px);max-width:none;overflow:visible}
 .intro .imp,#inside .imp{position:relative;width:185px;margin-right:8%;border:0;cursor:pointer;transform:none;padding:0;background-color:transparent}
 #inside .imp{width:155px;aspect-ratio:540/660;margin:auto;background:url(hero.jpg) left 20%/320.1852% auto no-repeat;mask-image:radial-gradient(ellipse closest-side,#000 80%,transparent 100%);mix-blend-mode:screen}
 .imp:hover{filter:brightness(1.25)}
-.laugh{animation:cackle .9s ease}
+.imp.laugh{will-change:transform;transform-origin:50% 62%;filter:brightness(1.15)}
 .laugh::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 14% 8% at 43% 61%,#ffebff,transparent),radial-gradient(ellipse 12% 7% at 70% 62%,#ffebff,transparent);animation:glint .9s both}
-@keyframes cackle{
- 0%,100%{transform:translateY(0) rotate(0) scale(1)}
- 18%,54%{transform:translateY(-7%) rotate(-10deg) scale(1.1);filter:brightness(1.45)}
- 36%,72%{transform:translateY(3%) rotate(9deg) scale(1.04)}
-}
 @keyframes glint{0%,100%{opacity:0}30%,65%{opacity:1}}
 .settings,.output{padding:24px 28px}
 .studio .top-controls{margin:0 0 16px}

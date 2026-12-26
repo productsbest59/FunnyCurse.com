@@ -27,15 +27,43 @@ const game=(()=>{
  echo.className='imp result-imp'
  echo.setAttribute('aria-hidden','true')
  by('resultName').after(echo)
- const resets=new WeakMap()
+ const frames=new WeakMap()
+ const reduced=()=>document.documentElement.classList.contains('access-reduce-motion')
  function flare(el=mascot){
-   const reduce=document.documentElement.classList.contains('access-reduce-motion')
-   clearTimeout(resets.get(el))
-   el.classList.remove('laugh','lit')
-   void el.offsetWidth
-   el.classList.add(reduce?'lit':'laugh')
-   resets.set(el,setTimeout(()=>el.classList.remove('laugh','lit'),950))
+   cancelAnimationFrame(frames.get(el))
+   el.style.removeProperty('transform')
+   el.classList.remove('lit','laugh')
+   el.classList.add(reduced()?'lit':'laugh')
+   let start
+   function step(now){
+     start??=now
+     const t=(now-start)/1200
+     if(t>=1||!el.isConnected){
+       el.classList.remove('lit','laugh')
+       el.style.removeProperty('transform')
+       frames.delete(el)
+       return
+     }
+     if(!reduced()){
+       const fade=Math.min(1,(1-t)*4)
+       const swing=Math.sin(t*Math.PI*6)*fade
+       const jump=Math.abs(swing)
+       el.style.transform='translate3d('+(swing*8)+'%,'+(-jump*12)+'%,0) rotate('+(swing*16)+'deg) scale('+(1+jump*.12)+')'
+     }else el.style.removeProperty('transform')
+     frames.set(el,requestAnimationFrame(step))
+   }
+   frames.set(el,requestAnimationFrame(step))
  }
+ document.addEventListener('DOMContentLoaded',()=>{
+   const toggle=document.querySelector('[data-access-toggle="access-reduce-motion"]')
+   const sync=()=>{
+     toggle.setAttribute('aria-pressed',String(reduced()))
+     toggle.textContent='Reduce Motion '+(reduced()?'(On)':'(Off)')
+   }
+   sync()
+   toggle.addEventListener('click',sync)
+   by('siteAccessReset').addEventListener('click',sync)
+ })
  let pendingFrame
  function react(){
    cancelAnimationFrame(pendingFrame)
