@@ -29,7 +29,7 @@ const game=(()=>{
  by('resultName').after(echo)
  const resets=new WeakMap()
  function flare(el=mascot){
-   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('access-reduce-motion')
+   const reduce=document.documentElement.classList.contains('access-reduce-motion')
    clearTimeout(resets.get(el))
    el.classList.remove('laugh','lit')
    void el.offsetWidth
