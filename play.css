@@ -13,9 +13,13 @@ body .main{width:min(100%,1280px);max-width:none;overflow:visible}
 .intro .imp,#inside .imp{position:relative;width:185px;margin-right:8%;border:0;cursor:pointer;transform:none;padding:0;background-color:transparent}
 #inside .imp{width:155px;aspect-ratio:540/660;margin:auto;background:url(hero.jpg) left 20%/320.1852% auto no-repeat;mask-image:radial-gradient(ellipse closest-side,#000 80%,transparent 100%);mix-blend-mode:screen}
 .imp:hover{filter:brightness(1.25)}
-.laugh{animation:cackle .64s ease}
-.laugh::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 14% 8% at 43% 61%,#ffebff,transparent),radial-gradient(ellipse 12% 7% at 70% 62%,#ffebff,transparent);animation:glint .64s both}
-@keyframes cackle{20%,60%{transform:rotate(-6deg) scale(1.06);filter:brightness(1.45)}40%,80%{transform:rotate(4deg)}}
+.laugh{animation:cackle .9s ease}
+.laugh::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 14% 8% at 43% 61%,#ffebff,transparent),radial-gradient(ellipse 12% 7% at 70% 62%,#ffebff,transparent);animation:glint .9s both}
+@keyframes cackle{
+ 0%,100%{transform:translateY(0) rotate(0) scale(1)}
+ 18%,54%{transform:translateY(-7%) rotate(-10deg) scale(1.1);filter:brightness(1.45)}
+ 36%,72%{transform:translateY(3%) rotate(9deg) scale(1.04)}
+}
 @keyframes glint{0%,100%{opacity:0}30%,65%{opacity:1}}
 .settings,.output{padding:24px 28px}
 .studio .top-controls{margin:0 0 16px}
@@ -133,3 +137,10 @@ html.access-high-contrast .output :is(#curseOutput,.result-label,#save){color:bl
 }
 @media(max-width:365px){.main .site-nav :is(.nav-link,#library){font-size:12px;padding-inline:3px}.give button{font-size:12px}#choices{gap:3px}.studio #level{padding:0}.main .intro p{font-size:12px}}
 
+
+.imp.lit{filter:brightness(1.55) saturate(1.25)}
+.output .result-imp{display:none;flex:none;position:relative;width:42px;height:50px;margin:-10px 0;background:url(hero.jpg) left 20%/320.1852% auto no-repeat;mask-image:radial-gradient(ellipse closest-side,#000 80%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse closest-side,#000 80%,transparent 100%)}
+.output .result-imp:is(.laugh,.lit){display:block}
+.output #resultName{min-width:0;overflow-wrap:anywhere}
+.output #save{flex:none}
+@media(max-width:370px){.studio .output .result-label{font-size:11px;letter-spacing:1px}}

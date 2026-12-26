@@ -23,12 +23,34 @@ const game=(()=>{
  function open(title){inside.replaceChildren();make('h2',title);if(!popup.open)popup.showModal();popup.scrollTop=0}
  by('dismiss').onclick=()=>popup.close()
  const mascot=document.querySelector('.imp')
+ const echo=document.createElement('span')
+ echo.className='imp result-imp'
+ echo.setAttribute('aria-hidden','true')
+ by('resultName').after(echo)
+ const resets=new WeakMap()
  function flare(el=mascot){
-   if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('access-reduce-motion'))return
-   el.classList.remove('laugh');void el.offsetWidth;el.classList.add('laugh')
+   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('access-reduce-motion')
+   clearTimeout(resets.get(el))
+   el.classList.remove('laugh','lit')
+   void el.offsetWidth
+   el.classList.add(reduce?'lit':'laugh')
+   resets.set(el,setTimeout(()=>el.classList.remove('laugh','lit'),950))
  }
- function cackle(el=mascot){
-   flare(el)
+ let pendingFrame
+ function react(){
+   cancelAnimationFrame(pendingFrame)
+   pendingFrame=requestAnimationFrame(()=>{
+     const rect=mascot.getBoundingClientRect()
+     if(rect.top>=0 && rect.bottom<=innerHeight){
+       echo.classList.remove('laugh','lit')
+       flare()
+     }else{
+       flare(echo)
+       if(rect.bottom>0)flare()
+     }
+   })
+ }
+ function playLaugh(){
    try{
     audio??=new AudioContext();audio.resume()
     for(const [i,f] of [315,280,245,195].entries()){
@@ -39,7 +61,7 @@ const game=(()=>{
     }
    }catch{}
  }
- mascot.onclick=()=>cackle()
+ mascot.onclick=()=>{flare();if(sound)playLaugh()}
  let sound=true
  try{sound=localStorage.getItem('fcSound')!=='off'}catch{}
  
@@ -52,7 +74,7 @@ const game=(()=>{
  }
  function show(text,name='Your curse',remember=true){
    last=clean(text);by('curseOutput').textContent=last;by('resultName').textContent=name;by('status').hidden=true
-   if(remember){recent=[last,...recent.filter(x=>x!==last)].slice(0,40);store();flare()}
+   if(remember){recent=[last,...recent.filter(x=>x!==last)].slice(0,40);store();react()}
    star()
  }
  function take(text,name){popup.close();show(text,name);by('studio').scrollIntoView({block:'start'})}
@@ -89,8 +111,8 @@ const game=(()=>{
    if(reason)text='For the crime of “'+reason+'”, '+text.replace(/^May /,'may ')
    if(friend)text=friend+', '+text.replace(/^May /,'may ')
    show(text+' '+choose(endings[n]),levels[n],ready)
-   if(ready && sound)cackle();
-   if(ready&&matchMedia('(max-width:880px)').matches&&by('curseOutput').getBoundingClientRect().bottom>innerHeight)by('curseOutput').scrollIntoView({block:'center'})
+   if(ready && sound)playLaugh();
+   if(ready&&matchMedia('(max-width:880px)').matches&&by('curseOutput').getBoundingClientRect().bottom>innerHeight)by('curseOutput').scrollIntoView({block:'center',behavior:'instant'})
  }
  function voice(u){
    const [pitch,rate]=({devil:[.48,.8],witch:[1.65,1.08],robot:[.78,.93],granny:[1.3,1.28]})[by('effect').value]||[1,1]
@@ -119,7 +141,7 @@ const game=(()=>{
    const art=make('div','');art.className='imp'
    const line=make('p','Dare to reveal your curse?')
    button('Reveal my curse',e=>{
-     if(sound)cackle(art);else flare(art);line.textContent=text;e.target.remove()
+     flare(art);if(sound)playLaugh();line.textContent=text;e.target.remove()
      button('Curse someone back',()=>{popup.close();by('personal').open=true;by('friend').focus()})
    })
  }
